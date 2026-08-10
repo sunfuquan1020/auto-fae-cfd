@@ -1,0 +1,10 @@
+.venv/
+runs/
+mapdl_run/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Clipped third-party article (copyrighted, not ours to republish)
+拒绝腱鞘炎！PyFluent一键自动化流程，解放CFD工程师的双手.md

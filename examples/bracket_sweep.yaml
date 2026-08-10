@@ -1,0 +1,11 @@
+# 参数扫描示例：板厚 × 载荷 的全因子组合（4 × 3 = 12 个工况）
+# 运行： autofae run examples/bracket_sweep.yaml --workers 4
+
+study:
+  name: bracket_sweep
+  mode: grid              # grid=全因子组合 | zip=按序号一一对应
+  parameters:             # 键为「点号路径」，可索引列表：loads.0.fy
+    model.thickness: [6.0, 8.0, 10.0, 12.0]
+    loads.0.fy: [-1000.0, -2000.0, -3000.0]
+
+base: bracket.yaml        # 基准工况文件（相对本文件路径）；也可用 case: 内联

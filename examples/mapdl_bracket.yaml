@@ -1,0 +1,56 @@
+# Ansys MAPDL 后端示例：同一份 YAML 换个 backend 就交给 Fluent 的“兄弟”MAPDL 去算
+# 前置： pip install ansys-mapdl-core，且本机装有 Ansys 2021R1+ 或有可连接的 MAPDL gRPC 服务
+# 运行： autofae run examples/mapdl_bracket.yaml
+
+name: bracket_mapdl
+backend: mapdl
+
+backend_options:
+  mode: launch            # launch=本机启动求解器 | connect=连接已有实例
+  nproc: 4                # 并行核数
+  # version: "252"        # 指定 Ansys 版本（如 2025R2 -> "252"）
+  # exec_file: "C:/Program Files/ANSYS Inc/v252/ansys/bin/winx64/ANSYS252.exe"
+  run_location: ./mapdl_run
+  # --- mode: connect 时改用下面两项 ---
+  # ip: 192.168.1.50
+  # port: 50052
+
+model:
+  type: plate             # plate=参数化建模 | cdb=导入网格 | macro=执行 APDL 宏
+  length: 200.0
+  height: 60.0
+  thickness: 8.0
+  hole:
+    diameter: 24.0
+    x: 70.0
+    y: 30.0
+  # type: cdb / macro 时：
+  # file: ./mesh/bracket.cdb
+  # parameters: { THK: 8.0 }     # 注入 APDL 标量参数（*SET），供宏使用
+
+mesh:
+  size: 2.0
+
+material:
+  name: Q235
+  youngs_modulus: 210000.0
+  poissons_ratio: 0.3
+  density: 7850.0
+  yield_strength: 235.0
+
+boundary:
+  fixed_edge: left
+
+loads:
+  - type: force
+    edge: right
+    fy: -2000.0
+
+solve:
+  analysis: static
+  apdl:                   # SOLVE 之前追加的原生 APDL 命令
+    - "NSUBST,1"
+    - "OUTRES,ALL,ALL"
+
+outputs:
+  contours: true

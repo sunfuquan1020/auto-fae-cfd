@@ -1,0 +1,29 @@
+# 网格无关性验证：同一 Re 逐级加密网格，看关键指标是否收敛
+# 运行： autocfd run cases/cavity_grid_convergence.yaml --workers 4
+# 说明：mode: zip 让 nx、ny 一一对应（而不是做 4×4 的全组合）
+
+study:
+  name: cavity_grid_convergence
+  mode: zip
+  parameters:
+    mesh.nx: [16, 32, 64, 128]
+    mesh.ny: [16, 32, 64, 128]
+
+case:
+  name: cavity
+  backend: builtin
+  model:
+    type: cavity
+    length: 1.0
+    height: 1.0
+  fluid:
+    density: 1.0
+    reynolds: 100.0
+  boundary:
+    lid_velocity: 1.0
+  solve:
+    scheme: central
+    max_iterations: 6000
+    tolerance: 1.0e-6
+  outputs:
+    contours: true

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-fae"
+version = "0.1.0"
+description = "Script-driven, reproducible finite element analysis: one YAML in, solved cases + charts + report out."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+mapdl = ["ansys-mapdl-core>=0.68"]
+fluent = ["ansys-fluent-core>=0.20"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+autofae = "auto_fae.cli:main"
+autocfd = "auto_cfd.cli:main"
+
+[tool.setuptools]
+packages = ["auto_fae", "auto_fae.backends", "auto_fae.backends.builtin", "auto_cfd"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

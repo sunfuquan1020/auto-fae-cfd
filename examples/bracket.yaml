@@ -1,0 +1,45 @@
+# 单工况示例：带孔悬臂支架（平面应力）
+# 运行： autofae run examples/bracket.yaml
+# 单位制：mm-N-MPa（长度 mm，力 N，应力/模量 MPa，密度 kg/m^3）
+
+name: bracket
+description: 左端固定的带孔支架，右端承受 2 kN 向下载荷
+backend: builtin          # builtin（免许可证） | mapdl（Ansys MAPDL）
+
+model:
+  type: plate             # 参数化平板
+  length: 200.0           # X 方向长度
+  height: 60.0            # Y 方向高度
+  thickness: 8.0          # 板厚
+  hole:                   # 可选圆孔（用单元剔除近似，网格需 ≤ 孔径/8）
+    diameter: 24.0
+    x: 70.0
+    y: 30.0
+
+mesh:
+  size: 2.0               # 单元边长；缺省为 min(length,height)/20
+
+material:
+  name: Q235
+  youngs_modulus: 210000.0   # MPa
+  poissons_ratio: 0.3
+  density: 7850.0            # kg/m^3 → 用于输出质量
+  yield_strength: 235.0      # MPa → 用于输出安全系数
+
+boundary:
+  fixed_edge: left        # left | right | top | bottom；多条边用 fixed_edges: [left, bottom]
+
+loads:
+  - type: force           # 合力，按边界节点从属长度分配
+    edge: right
+    fy: -2000.0           # N，向下
+  # - type: pressure      # 压力，正值指向表面内部
+  #   edge: top
+  #   value: 0.5          # MPa
+
+solve:
+  analysis: static
+
+outputs:
+  contours: true          # 输出应力/位移云图与网格图
+  field_data: false       # 是否额外保存 field.npz（节点场数据）

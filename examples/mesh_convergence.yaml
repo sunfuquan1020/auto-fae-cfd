@@ -1,0 +1,31 @@
+# 网格无关性验证：同一模型逐级加密网格，检查应力是否收敛
+# 运行： autofae run examples/mesh_convergence.yaml
+
+study:
+  name: mesh_convergence
+  mode: grid
+  parameters:
+    mesh.size: [8.0, 4.0, 2.0, 1.0, 0.5]
+
+case:                     # 内联基准工况（不引用外部文件）
+  name: cantilever
+  backend: builtin
+  description: 悬臂梁，用于网格无关性检查（理论挠度 PL^3/3EI + 剪切修正）
+  model:
+    type: plate
+    length: 200.0
+    height: 20.0
+    thickness: 10.0
+  material:
+    name: steel
+    youngs_modulus: 210000.0
+    poissons_ratio: 0.3
+    yield_strength: 355.0
+  boundary:
+    fixed_edge: left
+  loads:
+    - type: force
+      edge: right
+      fy: -1000.0
+  outputs:
+    contours: true

@@ -1,0 +1,35 @@
+# 单工况：顶盖驱动方腔 Re = 100（CFD 验证的标准算例）
+# 运行： autocfd run cases/cavity_re100.yaml
+# 单位：SI（m, m/s, kg/m³, Pa·s, Pa）
+
+name: cavity_re100
+description: 1m × 1m 方腔，顶盖以 1 m/s 向右滑动，三面静止无滑移壁面
+backend: builtin
+
+model:
+  type: cavity
+  length: 1.0
+  height: 1.0
+
+fluid:
+  name: model-fluid
+  density: 1.0
+  reynolds: 100.0      # 与 viscosity 二选一；给 Re 时自动反算 μ = ρUL/Re
+
+boundary:
+  lid_velocity: 1.0    # 顶盖速度，+x 方向
+
+mesh:
+  nx: 64               # 均匀交错网格单元数
+  ny: 64
+
+solve:
+  scheme: central      # central=延迟修正的中心差分（二阶） | upwind=一阶迎风
+  relax_uv: 0.7        # 动量方程亚松弛
+  relax_p: 0.3         # 压力亚松弛
+  max_iterations: 3000
+  tolerance: 1.0e-6    # 缩放残差收敛判据（与 Fluent 的残差定义一致）
+
+outputs:
+  contours: true       # 速度+流线、压力、残差曲线、中心线剖面
+  field_data: false    # 需要原始场数据时打开，输出 field.npz

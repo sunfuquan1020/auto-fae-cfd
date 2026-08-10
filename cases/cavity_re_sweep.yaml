@@ -1,0 +1,10 @@
+# 参数扫描：雷诺数 100 / 400 / 1000（对应文章里 0.5C/1C/5C 那种“一次跑完多工况”）
+# 运行： autocfd run cases/cavity_re_sweep.yaml --workers 3
+
+study:
+  name: cavity_re_sweep
+  mode: grid
+  parameters:
+    fluid.reynolds: [100.0, 400.0, 1000.0]
+
+base: cavity_re100.yaml
